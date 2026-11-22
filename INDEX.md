@@ -2,7 +2,7 @@
 
 _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные дополнения: 2026-11-22._
 
-Всего записей: 18 (из них промптов: 17).
+Всего записей: 19 (из них промптов: 17, скилл-пакетов: 1, служебных конфигов: 1).
 
 ## Карьера и обучение
 
@@ -104,6 +104,17 @@ _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные допо�
 - **Описание:** Профиль пользователя, дополняющий `SOUL.md`: никнейм «Рояль», темы магистерской (порт Wally на FPGA) и бакалаврской (PIC16/ATmega, взрывозащищённый ПЛК, LED-драйверы, PCB), правило безопасности — для доступа AI к внешним аккаунтам предпочитать папочный service account полному OAuth.
 - **Оригинал файла:** `USER.md`
 - **Файл:** [`hermes-agent/USER.md`](hermes-agent/USER.md)
+
+## Скиллы (пакеты)
+
+Полные пакеты навыков Hermes (SKILL.md + references/assets/scripts), хранятся распакованным деревом — 1:1 копия пакета, чтобы можно было скопировать папку в `~/.hermes/skills/<категория>/` и пользоваться, либо отдиффить изменения.
+
+### `building-uvm-block-env/` — v0.4.0
+- **Описание:** Сборка самодостаточных black-box UVM 1.2 окружений под QuestaSim 2021.1+ из `.sv`-хедера модуля или текстового спека. Ключевые контракты: обязательный «шлюз уточнений» (никаких файлов до ответов пользователя, Architecture Passport в чате), каноническая раскладка `<dut>_uvm_tb/`, Zero Build / Zero Litter (никаких Makefile/`*.do`/dodo.py в воркспейсе), и двухконтурная статическая проверка `pyslang` + `svsa` (Verible/Verilator) до exit 0. Отдельно описаны реструктуризация существующего бенча, нюансы runner-owned бенчей (`dodo.py` + `tb_defs.py`) и питфоллы QuestaSim (`vsim-7033`, `vlog-2911`, bind SVA, factory на abstract-классах, кириллица в runtime-строках).
+- **Состав:** `SKILL.md`, `references/{spec_gaps_and_vplan, questa_uvm_patterns, dpi_c_guide, repo_owned_bench_checks}.md`, `assets/{tb.verible_lint, tb_shell.verilator_lint.vlt, uvm_pkg_stub.sv, uvm_min_stub/}`, `scripts/validate_uvm_tb.py` (4-стадийный валидатор, exit 0/1/2/3).
+- **Файл:** [`skills/building-uvm-block-env/SKILL.md`](skills/building-uvm-block-env/SKILL.md)
+- **Примечание:** скилл написан под контейнер `fpga-env` и требует `pyslang >= 12.1.0`, `svsa` (verible + verilator 5.052+), `g++ -std=c++17`, QuestaSim 2021.1+. В текущем WSL-окружении эти инструменты не установлены — валидатор здесь не запустится, пока не появятся. Ожидаемый путь установки: `~/.hermes/skills/verification/building-uvm-block-env/`; `related_skills: [verification-harness-audit]` в базу не входит.
+- **Оригинал файла:** `building-uvm-block-env.zip` (распакован, CRLF → LF, контент без правок)
 
 ## Служебное / meta
 
