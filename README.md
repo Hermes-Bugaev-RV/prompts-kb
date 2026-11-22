@@ -6,7 +6,7 @@ git-репозиторий.
 
 - **Создана:** 2026-08-21 17:23 UTC
 - **Источник:** Google Drive (service-account, read-only), folder `1iMcKFwx3IYDstMLczhGq_6FMG5QUgxxz`
-- **Количество промптов:** 13
+- **Количество промптов:** 17 (13 импортировано с Диска + 4 добавлено вручную)
 - **Версия контроля:** git
 
 ## Зачем git
@@ -26,6 +26,8 @@ prompts-kb/
 ├── hardware-design-and-verification/ # Аппаратная разработка и верификация
 ├── ai-practice/                      # Практика AI
 ├── legal/                            # Юриспруденция
+├── product/                          # Продукт и игра (AI-driven TTRPG Engine)
+├── hermes-agent/                     # Конфиг-промпты самого агента (SOUL.md, USER.md)
 ├── meta/                             # Служебное: конфиги апплетов (не промпты)
 ├── README.md                         # Этот файл
 ├── INDEX.md                          # Полный индекс со описаниями

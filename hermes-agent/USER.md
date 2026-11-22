@@ -1,0 +1,3 @@
+Nickname "Рояль" (pun on Роман; Telegram "Рояль Вадимович"). Details not in SOUL.md: MSc thesis = Wally port to FPGA; BSc = PIC16/ATmega, explosion-proof PLC, LED drivers, PCB.
+§
+Security (extends SOUL.md): for AI access to external accounts prefer a folder-scoped service account over full-access OAuth. Flag over-broad consent screens BEFORE proceeding; never push a full-access grant without calling it out.
