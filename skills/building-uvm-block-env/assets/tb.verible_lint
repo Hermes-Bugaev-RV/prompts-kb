@@ -1,0 +1,77 @@
+# ==============================================================================
+# Verible lint profile for standalone UVM 1.2 block testbenches (.sv + .svh)
+# Verified on verible-verilog-lint v0.0-4300+
+# ==============================================================================
+
+# 1. Hardware / SVA / Interface safety
++always-comb
++always-comb-blocking
+always-ff-non-blocking=catch_modifying_assignments:true;waive_for_locals:true
++case-missing-default
++forbid-defparam
++forbid-negative-array-dim
++suspicious-semicolon
++forbid-consecutive-null-statements
++truncated-numeric-literal
+undersized-binary-literal=bin:true;hex:false;oct:false;lint_zero:false;autofix:true
++packed-dimensions-range-ordering
+-unpacked-dimensions-range-ordering
+-instance-shadowing
++suggest-parentheses
+
+# 2. SystemVerilog modernization & function/task hygiene
+-legacy-generate-region
++legacy-genvar-declaration
++v2001-generate-begin
++typedef-enums
+typedef-structs-unions=allow_anonymous_nested:false
++explicit-function-lifetime
++explicit-task-lifetime
++explicit-function-task-parameter-type
+-explicit-parameter-storage-type
+proper-parameter-declaration=package_allow_parameter:false;package_allow_localparam:true
++void-cast
++invalid-system-task-function
+
+# 3. Hierarchy, files & instantiation
+module-filename=allow-dash-for-underscore:false
+package-filename=allow-dash-for-underscore:false
++one-module-per-file
++module-port
++module-parameter
++module-begin-block
++generate-label
+generate-label-prefix=style_regex:(g_|gen_).*
++mismatched-labels
++positive-meaning-parameter-name
+
+# 4. Naming conventions
+parameter-name-style=localparam_style:ALL_CAPS;parameter_style:CamelCase|ALL_CAPS
++parameter-type-name-style
+enum-name-style=style_regex:[a-z_0-9]+(_t|_e)
+struct-union-name-style=exceptions:
+interface-name-style=style_regex:[a-z_0-9]+(_if)
+macro-name-style=style_regex:[A-Z_0-9]+
+signal-name-style=style_regex:[a-z_0-9]+
+-port-name-suffix
+-dff-name-style
+-banned-declared-name-patterns
+
+# 5. UVM & Testbench specific checks
+constraint-name-style=pattern:([a-z0-9]+_)+c
++create-object-name-match
++forbidden-macro
++uvm-macro-semicolon
++plusarg-assignment
++disable-statement
+
+# 6. Formatting & preprocessor hygiene
+line-length=length:120
++no-tabs
++no-trailing-spaces
++posix-eof
++endif-comment
++forbid-line-continuations
++macro-string-concatenation
+-numeric-format-string-style
+explicit-begin=if_enable:true;else_enable:false;always_enable:true;always_comb_enable:true;always_latch_enable:true;always_ff_enable:true;for_enable:true;forever_enable:true;foreach_enable:true;while_enable:false;initial_enable:true

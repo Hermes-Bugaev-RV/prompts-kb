@@ -1,0 +1,52 @@
+`verilator_config
+
+// Lint profile for UVM TB hardware shell (interfaces, SVA, dut_stub).
+// Invoked with --timing via svsa (--verilator-arg=--timing).
+
+// 1. Widths, types & bit-select ranges
+lint_on -rule WIDTH
+lint_on -rule WIDTHTRUNC
+lint_on -rule WIDTHEXPAND
+lint_on -rule WIDTHXZEXPAND
+lint_on -rule WIDTHCONCAT
+lint_on -rule SELRANGE
+lint_on -rule CMPCONST
+lint_on -rule UNSIGNED
+lint_on -rule IMPLICIT
+lint_on -rule ENUMITEMWIDTH
+lint_on -rule ENUMVALUE
+lint_on -rule ASCRANGE
+
+// 2. Module/interface/bind instantiation & port wiring
+lint_on -rule PINMISSING
+lint_on -rule PINNOCONNECT
+lint_on -rule PINCONNECTEMPTY
+lint_on -rule PINNOTFOUND
+lint_on -rule DEFPARAM
+lint_on -rule PROTOTYPEMIS
+lint_on -rule IGNOREDRETURN
+
+// 3. Multi-driver & process discipline
+lint_on -rule MULTIDRIVEN
+lint_on -rule ASSIGNIN
+lint_on -rule BLKANDNBLK
+lint_on -rule BLKLOOPINIT
+lint_on -rule ALWCOMBORDER
+lint_on -rule ALWNEVER
+lint_on -rule UNOPTFLAT
+
+// 4. Branch completeness & latches
+lint_on -rule LATCH
+lint_on -rule CASEINCOMPLETE
+lint_on -rule CASEOVERLAP
+lint_on -rule CASEX
+lint_on -rule CASEWITHX
+
+// 5. Scoping & side effects
+lint_on -rule IMPURE
+lint_on -rule SIDEEFFECT
+lint_on -rule ASSIGNEQEXPR
+lint_on -rule IMPLICITSTATIC
+lint_on -rule LIFETIME
+lint_on -rule NORETURN
+lint_on -rule VARHIDDEN
