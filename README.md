@@ -6,7 +6,7 @@ git-репозиторий.
 
 - **Создана:** 2026-08-21 17:23 UTC
 - **Источник:** Google Drive (service-account, read-only), folder `1iMcKFwx3IYDstMLczhGq_6FMG5QUgxxz`
-- **Количество промптов:** 18 (13 импортировано с Диска + 5 добавлено вручную) + 1 скилл-пакет (11 файлов)
+- **Количество промптов:** 18 (13 импортировано с Диска + 5 добавлено вручную) + 1 скилл-пакет (18 файлов)
 - **Версия контроля:** git
 
 ## Зачем git
@@ -27,8 +27,10 @@ prompts-kb/
 ├── ai-practice/                      # Практика AI
 ├── legal/                            # Юриспруденция
 ├── product/                          # Продукт и игра (AI-driven TTRPG Engine)
-├── hermes-agent/                     # Конфиг-промпты самого агента (SOUL.md, USER.md)
-├── skills/                           # Пакеты навыков Hermes целиком (SKILL.md + assets/references/scripts)
+├── agents/                           # Конфиги и инструкции для агентов
+│   ├── hermes-agent/                 #   system prompt агента Hermes (SOUL.md)
+│   ├── agents-md-files/              #   AGENTS.md-гайдлайны (rtl-verification.md)
+│   └── skills/                       #   пакеты навыков Hermes целиком (SKILL.md + assets/references/scripts)
 ├── meta/                             # Служебное: конфиги апплетов (не промпты)
 ├── README.md                         # Этот файл
 ├── INDEX.md                          # Полный индекс со описаниями

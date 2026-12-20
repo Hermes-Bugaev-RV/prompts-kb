@@ -75,6 +75,12 @@ _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные допо�
 - **Оригинал файла:** `Промт для HDL документации.md`
 - **Файл:** [`hardware-design-and-verification/hdl-spec-and-testplan.md`](hardware-design-and-verification/hdl-spec-and-testplan.md)
 
+## Инструкции для агентов (AGENTS.md)
+
+### `rtl-verification.md`
+- **Описание:** Гайдлайн для автономного агента-верификатора (AGENTS.md-стиль): RTL read-only по умолчанию; обязательное исследование репозитория и адаптация под его раскладку (DUT/TB/filelist/скрипты/документация); CRT-first методология (constrained random + coverage-driven, directed-тесты только на bring-up и труднодостижимые углы); соглашения SV/UVM (суффиксы имён, factory, `uvm_config_db`, clocking blocks, objections, логирование, SVA на интерфейсах, covergroups в `uvm_subscriber`); осознанный выбор симулятора (QuestaSim — полный UVM/X/coverage sign-off, Verilator — быстрый линт и регрессии); автоматизация через Pydoit (`dodo.py` как единая точка входа); работа в `git worktree` и артефакты, которые нельзя коммитить; формат verification plan и RTL bug report; двухфазный workflow Plan → Implement → Verify.
+- **Файл:** [`agents/agents-md-files/rtl-verification.md`](agents/agents-md-files/rtl-verification.md)
+
 ## Практика AI
 
 ### `applied-ai-practitioner.md`
@@ -97,29 +103,24 @@ _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные допо�
 
 ## Hermes Agent (личность и профиль)
 
-Личные конфиг-промпты агента Hermes Agent: базовый system prompt и дополняющий его профиль пользователя. Имена файлов сохранены как у исходных конфигов (`SOUL.md`, `USER.md`), чтобы связь с рабочим окружением была однозначной.
+Личный конфиг-промпт агента Hermes Agent: базовый system prompt. Имя файла сохранено как у исходного конфига (`SOUL.md`), чтобы связь с рабочим окружением была однозначной. Профиль пользователя (`USER.md`) в базе не хранится — живёт в рантайме Hermes и ведётся отдельно.
 
 ### `SOUL.md`
-- **Описание:** Базовый system prompt агента: роль и стиль (прямота, структура, «факты / допущения / рекомендации»), языковая политика (ответы по-русски), принципы качества для RTL/верификации и кода, политика git (ветки `feat_ai/*`, формат Conventional Commits, PR без самовольного мержа).
+- **Описание:** Базовый system prompt агента: роль и стиль (прямота, структура, «факты / допущения / рекомендации»), языковая политика (ответы по-русски), принципы качества для RTL/верификации и кода (адаптация под проект, чистый воркспейс, фиксированный flow вместо хардкода команд, комментарии и логи), политика git (ветки `feat_ai/*`, формат Conventional Commits, PR без самовольного мержа) и протокол сложных задач (нумерованные предложения со статусами Open/Decision, короткие ответы вроде `3b`).
 - **Оригинал файла:** `SOUL.md`
-- **Файл:** [`hermes-agent/SOUL.md`](hermes-agent/SOUL.md)
-- **Примечание:** снапшот ручной выгрузки. Живая версия конфига, загружаемая в рантайм, может отличаться (например, требованием писать комментарии в коде по-русски) — сверяй перед использованием как источника правды.
-
-### `USER.md`
-- **Описание:** Профиль пользователя, дополняющий `SOUL.md`: никнейм «Рояль», темы магистерской (порт Wally на FPGA) и бакалаврской (PIC16/ATmega, взрывозащищённый ПЛК, LED-драйверы, PCB), правило безопасности — для доступа AI к внешним аккаунтам предпочитать папочный service account полному OAuth.
-- **Оригинал файла:** `USER.md`
-- **Файл:** [`hermes-agent/USER.md`](hermes-agent/USER.md)
+- **Файл:** [`agents/hermes-agent/SOUL.md`](agents/hermes-agent/SOUL.md)
+- **Примечание:** снапшот ручной выгрузки. Живая версия конфига, загружаемая в рантайм, может отличаться — сверяй перед использованием как источника правды.
 
 ## Скиллы (пакеты)
 
 Полные пакеты навыков Hermes (SKILL.md + references/assets/scripts), хранятся распакованным деревом — 1:1 копия пакета, чтобы можно было скопировать папку в `~/.hermes/skills/<категория>/` и пользоваться, либо отдиффить изменения.
 
-### `building-uvm-block-env/` — v0.4.0
-- **Описание:** Сборка самодостаточных black-box UVM 1.2 окружений под QuestaSim 2021.1+ из `.sv`-хедера модуля или текстового спека. Ключевые контракты: обязательный «шлюз уточнений» (никаких файлов до ответов пользователя, Architecture Passport в чате), каноническая раскладка `<dut>_uvm_tb/`, Zero Build / Zero Litter (никаких Makefile/`*.do`/dodo.py в воркспейсе), и двухконтурная статическая проверка `pyslang` + `svsa` (Verible/Verilator) до exit 0. Отдельно описаны реструктуризация существующего бенча, нюансы runner-owned бенчей (`dodo.py` + `tb_defs.py`) и питфоллы QuestaSim (`vsim-7033`, `vlog-2911`, bind SVA, factory на abstract-классах, кириллица в runtime-строках).
-- **Состав:** `SKILL.md`, `references/{spec_gaps_and_vplan, questa_uvm_patterns, dpi_c_guide, repo_owned_bench_checks}.md`, `assets/{tb.verible_lint, tb_shell.verilator_lint.vlt, uvm_pkg_stub.sv, uvm_min_stub/}`, `scripts/validate_uvm_tb.py` (4-стадийный валидатор, exit 0/1/2/3).
-- **Файл:** [`skills/building-uvm-block-env/SKILL.md`](skills/building-uvm-block-env/SKILL.md)
+### `building-uvm-block-env/` — v0.7.7
+- **Описание:** Сборка самодостаточных black-box UVM 1.2 окружений под QuestaSim 2021.1+ из `.sv`-хедера модуля или текстового спека. Ключевые контракты: обязательный «шлюз уточнений» (никаких файлов до ответов пользователя, Architecture Passport в чате), каноническая раскладка `<dut>_uvm_tb/`, Zero Build / Zero Litter (никаких Makefile/`*.do`/dodo.py в воркспейсе), и двухконтурная статическая проверка `pyslang` + `svsa` (Verible/Verilator) до exit 0. Отдельно описаны: выбор API под версию UVM, которую реально несёт симулятор (детект по заголовку `sim.log`, а не по README репозитория); реструктуризация существующего бенча (перенос имён через `git mv` с зеркалами в `TOP_MODULE`/`wave.do`/runner-списках, перенос проверок из тестов в scoreboard/SVA); границы переиспользования VIP-агентов; бюджет комментариев (≤ 20 %, `comment_ratio.py`) и механическое доказательство «только комментарии» (`code_equal.py`); нюансы runner-owned бенчей (`dodo.py` + `tb_defs.py`) и питфоллы QuestaSim (`vsim-7033`, `vlog-2911`, bind SVA, factory на abstract-классах, кириллица в runtime-строках).
+- **Состав:** `SKILL.md`, `references/{spec_gaps_and_vplan, questa_uvm_patterns, dpi_c_guide, repo_owned_bench_checks, bench-test-rename, rtl_dead_branch_triage, uvm_report_format, vip_agent_boundaries}.md`, `assets/{tb.verible_lint, tb_shell.verilator_lint.vlt, uvm_pkg_stub.sv, uvm_min_stub/{uvm_macros.svh, uvm_pkg.sv}}`, `scripts/{validate_uvm_tb, pyslang_check, code_equal, comment_ratio}.py` (итого 18 файлов).
+- **Файл:** [`agents/skills/building-uvm-block-env/SKILL.md`](agents/skills/building-uvm-block-env/SKILL.md)
 - **Примечание:** скилл написан под контейнер `fpga-env` и требует `pyslang >= 12.1.0`, `svsa` (verible + verilator 5.052+), `g++ -std=c++17`, QuestaSim 2021.1+. В текущем WSL-окружении эти инструменты не установлены — валидатор здесь не запустится, пока не появятся. Ожидаемый путь установки: `~/.hermes/skills/verification/building-uvm-block-env/`; `related_skills: [verification-harness-audit]` в базу не входит.
-- **Оригинал файла:** `building-uvm-block-env.zip` (распакован, CRLF → LF, контент без правок)
+- **Оригинал файла:** `building-uvm-block-env.zip` (распакован, CRLF → LF); текущая версия пакета в базе — v0.7.7
 
 ## Служебное / meta
 
