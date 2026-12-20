@@ -56,4 +56,10 @@
         endfunction \
     endclass
 
+// Parameterized classes (uvm_component_param_utils / uvm_object_param_utils) need their own
+// macros: the plain variants reject a type with #(...) in it and pyslang then reports the
+// first UVM macro of every parameterized class as undefined.
+`define uvm_object_param_utils(T) `uvm_object_utils(T)
+`define uvm_component_param_utils(T) `uvm_component_utils(T)
+
 `endif // UVM_MIN_STUB_MACROS

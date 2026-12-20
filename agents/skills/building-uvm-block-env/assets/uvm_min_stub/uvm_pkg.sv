@@ -320,6 +320,13 @@ package uvm_pkg;
 
         virtual task body();
         endtask
+
+        // UVM 1.1d declares send_request as a FUNCTION. A subclass task with the same name is
+        // rejected by vlog ("Task ... cannot override function in superclass"), so the stub must
+        // carry the member — without it pyslang passes a bench QuestaSim refuses to compile.
+        virtual function void send_request(uvm_sequence_base sequence_ptr, uvm_object t,
+                                           bit rerandomize = 0);
+        endfunction
     endclass
 
     class uvm_driver #(type REQ = uvm_sequence_item, type RSP = REQ) extends uvm_component;
@@ -374,7 +381,22 @@ package uvm_pkg;
         virtual function int get_severity_count(uvm_severity severity);
             return 0;
         endfunction
+
+        // A bench that installs a custom formatter overrides compose_message, NOT
+        // compose_report_message: that one is the 1800.2/UVM 1.2 API and is absent from
+        // the 1.1d bundled with Questa. Without these members pyslang rejects every
+        // custom report server before the bench's own code is reached.
+        virtual function string compose_message(uvm_severity severity, string name, string id,
+                                               string message, string filename, int line);
+            return "";
+        endfunction
+
+        static function void set_server(uvm_report_server server);
+        endfunction
     endclass
+
+    // uvm_default_report_server НЕ объявляется: в 1.1d его нет, и заглушка, которая
+    // его придумывает, пропускает код, отказывающийся в vlog (vlog-13069).
 
     task automatic run_test(string test_name = "");
     endtask
