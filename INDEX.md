@@ -2,7 +2,7 @@
 
 _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные дополнения: 2026-11-22._
 
-Всего записей: 20 (из них промптов: 18, скилл-пакетов: 1, служебных конфигов: 1).
+Всего записей: 21 (из них промптов: 18, скилл-пакетов: 2, служебных конфигов: 1).
 
 ## Карьера и обучение
 
@@ -121,6 +121,14 @@ _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные допо�
 - **Файл:** [`agents/skills/verification/building-uvm-block-env/SKILL.md`](agents/skills/verification/building-uvm-block-env/SKILL.md)
 - **Примечание:** скилл написан под контейнер `fpga-env` и требует `pyslang >= 12.1.0`, `svsa` (verible + verilator 5.052+), `g++ -std=c++17`, QuestaSim 2021.1+. В текущем WSL-окружении эти инструменты не установлены — валидатор здесь не запустится, пока не появятся. Ожидаемый путь установки: `~/.hermes/skills/verification/building-uvm-block-env/`; `related_skills: [verification-harness-audit]` в базу не входит.
 - **Оригинал файла:** `building-uvm-block-env.zip` (распакован, CRLF → LF); текущая версия пакета в базе — v0.7.7
+
+
+### `autonomous-ai-agents/prompts-kb-sync/` — v0.2.1
+- **Описание:** Sync Hermes skills and SOUL.md with a prompts-kb repo.
+- **Состав:** `SKILL.md`, `scripts/{pkb_sync.py}` (итого 2 файлов)
+- **Файл:** [`agents/skills/autonomous-ai-agents/prompts-kb-sync/SKILL.md`](agents/skills/autonomous-ai-agents/prompts-kb-sync/SKILL.md)
+- **Примечание:** выгружено из локальной установки Hermes; проверь описание и требования перед merge. Ожидаемый путь установки: `~/.hermes/skills/autonomous-ai-agents/prompts-kb-sync/`.
+- **Оригинал файла:** локальная установка Hermes `autonomous-ai-agents/prompts-kb-sync`, v0.2.1; переводы строк нормализованы в LF.
 
 ## Служебное / meta
 
