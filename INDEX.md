@@ -2,7 +2,7 @@
 
 _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные дополнения: 2026-11-22._
 
-Всего записей: 21 (из них промптов: 18, скилл-пакетов: 2, служебных конфигов: 1).
+Всего записей: 28 (из них промптов: 18, скилл-пакетов: 9, служебных конфигов: 1).
 
 ## Карьера и обучение
 
@@ -129,6 +129,56 @@ _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные допо�
 - **Файл:** [`agents/skills/autonomous-ai-agents/prompts-kb-sync/SKILL.md`](agents/skills/autonomous-ai-agents/prompts-kb-sync/SKILL.md)
 - **Примечание:** выгружено из локальной установки Hermes; проверь описание и требования перед merge. Ожидаемый путь установки: `~/.hermes/skills/autonomous-ai-agents/prompts-kb-sync/`.
 - **Оригинал файла:** локальная установка Hermes `autonomous-ai-agents/prompts-kb-sync`, v0.2.1; переводы строк нормализованы в LF.
+
+
+### `verification/pydoit-qsim-runner/` — v1.0.0
+- **Описание:** Правка и диагностика pydoit-раннера QuestaSim: `dodo.py` / `scripts/py/dodo.py`, `scripts/py/qsim/`, `tb_defs*.py` и контракт env-переменных с `scripts/tcl/qsim.tcl`; разбор «задача не пересобралась» и работа с кэшем/зависимостями doit.
+- **Состав:** `SKILL.md`, `references/{root-runner-refactor.md, simulator-toggles.md}` (итого 3 файла).
+- **Файл:** [`agents/skills/verification/pydoit-qsim-runner/SKILL.md`](agents/skills/verification/pydoit-qsim-runner/SKILL.md)
+- **Примечание:** описывает раннер проекта VPO verification (`dodo.py` + `qsim/`); пути и имена задач — из этого репозитория. Ожидаемый путь установки: `~/.hermes/skills/verification/pydoit-qsim-runner/`.
+- **Оригинал файла:** локальная установка Hermes `verification/pydoit-qsim-runner`, v1.0.0; переводы строк нормализованы в LF.
+
+### `verification/rtl-module-spec-pages/` — v1.0.0
+- **Описание:** Написание wiki-страниц спецификации на RTL-модуль для VPO wiki (`docs/wiki/Документация-на-RTL-модули/…`): извлечение чёрно-ящичных фактов из RTL и заполнение разделов шаблона (Модуль → Параметры → Сигналы → Функциональность → Тестовый план), подъём статуса модуля в индексе группы, связывание новой страницы с существующими.
+- **Состав:** `SKILL.md`, `references/{ads1220-derived-timing.md}`, `templates/{section1.md}` (итого 3 файла).
+- **Файл:** [`agents/skills/verification/rtl-module-spec-pages/SKILL.md`](agents/skills/verification/rtl-module-spec-pages/SKILL.md)
+- **Примечание:** границы «кто владеет фактом», якоря и EOL отданы скиллу `documentation/gitlab-wiki-structure`; здесь — как читать RTL и что писать. Ожидаемый путь установки: `~/.hermes/skills/verification/rtl-module-spec-pages/`.
+- **Оригинал файла:** локальная установка Hermes `verification/rtl-module-spec-pages`, v1.0.0; переводы строк нормализованы в LF.
+
+### `verification/verification-harness-audit/` — v0.1.0
+- **Описание:** Аудит и проектирование раннер-слоя верификационного репозитория и потока покрытия: задачи `dodo.py`, `scripts/py/dispatch/*`, `scripts/py/qsim/*`, `scripts/tcl/qsim.tcl`, хранение и merge покрытия, seed-хендлинг, регрессия и архив прогонов; разбор «покрытие неполное / перезаписано / не накапливается между прогонами». Сам UVM-бенч — у `building-uvm-block-env`.
+- **Состав:** `SKILL.md`, `references/{coverage-per-seed.md, regression-and-coverage-archives.md, verification-plan-yaml.md}` (итого 4 файла).
+- **Файл:** [`agents/skills/verification/verification-harness-audit/SKILL.md`](agents/skills/verification/verification-harness-audit/SKILL.md)
+- **Примечание:** сводка по раннеру и потоку покрытия в проекте VPO verification; ссылки на `dodo.py`, `dispatch/plan.py`, `PLAN_FILE` и архивы регрессии/покрытия — из него же. Ожидаемый путь установки: `~/.hermes/skills/verification/verification-harness-audit/`.
+- **Оригинал файла:** локальная установка Hermes `verification/verification-harness-audit`, v0.1.0; переводы строк нормализованы в LF.
+
+### `software-development/merge-request-preparation/` — v0.1.0
+- **Описание:** Подготовка законченной ветки к ревью и мержу в `develop`/`main`: анализ дивергенции, список того, что надо привести в порядок до мержа, готовое merge/MR-сообщение и команды для владельца. Пушить и мержить самостоятельно не принято.
+- **Состав:** `SKILL.md`, `templates/{merge-message.md}` (итого 2 файла).
+- **Файл:** [`agents/skills/software-development/merge-request-preparation/SKILL.md`](agents/skills/software-development/merge-request-preparation/SKILL.md)
+- **Примечание:** ожидаемый путь установки: `~/.hermes/skills/software-development/merge-request-preparation/`.
+- **Оригинал файла:** локальная установка Hermes `software-development/merge-request-preparation`, v0.1.0; переводы строк нормализованы в LF.
+
+### `software-development/python-cli-subcommands/` — v1.0.0
+- **Описание:** Добавление в Python-CLI явных подкоманд (`lint`, `report`, …) и миграция старых «голых» команд с сохранением обратной совместимости argparse (алиасы, порядок парсинга, тесты, которые дёргают парсер напрямую).
+- **Состав:** `SKILL.md`, `references/{argparse-subcommand-compat.md}` (итого 2 файла).
+- **Файл:** [`agents/skills/software-development/python-cli-subcommands/SKILL.md`](agents/skills/software-development/python-cli-subcommands/SKILL.md)
+- **Примечание:** ожидаемый путь установки: `~/.hermes/skills/software-development/python-cli-subcommands/`.
+- **Оригинал файла:** локальная установка Hermes `software-development/python-cli-subcommands`, v1.0.0; переводы строк нормализованы в LF.
+
+### `documentation/gitlab-wiki-structure/` — v1.0.0
+- **Описание:** Структура и правила GitLab wiki (`*.wiki.git`): `Home.md` и `_sidebar.md`, вложенность через директории, относительные ссылки и расширение href, изображения, mermaid, правило «один факт — один владелец», проверка утверждений на локальном тулчейне, владение фактом. Плюс скрипты `check_wiki_links.py` и `preview_mirror.py`.
+- **Состав:** `SKILL.md`, `references/{vscode-preview-links.md}`, `scripts/{check_wiki_links.py, preview_mirror.py}` (итого 4 файла).
+- **Файл:** [`agents/skills/documentation/gitlab-wiki-structure/SKILL.md`](agents/skills/documentation/gitlab-wiki-structure/SKILL.md)
+- **Примечание:** в локальной установке Hermes пакет лежал плоско (`skills/gitlab-wiki-structure/`); в базе — в категории `documentation`. `version` в frontmatter отсутствовал, в INDEX проставлен v1.0.0. Ожидаемый путь установки: `~/.hermes/skills/documentation/gitlab-wiki-structure/`.
+- **Оригинал файла:** локальная установка Hermes `gitlab-wiki-structure`, переводы строк нормализованы в LF.
+
+### `documentation/project-docs-consolidation/` — v1.1.0
+- **Описание:** Консолидация документации проекта после интенсивной разработки: заметки → дерево документов, дубликаты → ссылки. Инварианты «один факт — один владелец» и «state не смешивается с record» (история — в ADR/CHANGELOG); скрипты `check_docs.py`, `check_wiki_links.py`, шаблоны индекса и глоссария.
+- **Состав:** `SKILL.md`, `references/{gitlab-wiki.md, terminology-audit.md, wiki-submodule-migration.md}`, `scripts/{check_docs.py, check_wiki_links.py}`, `templates/{docs-index.md, glossary.md}` (итого 8 файлов).
+- **Файл:** [`agents/skills/documentation/project-docs-consolidation/SKILL.md`](agents/skills/documentation/project-docs-consolidation/SKILL.md)
+- **Примечание:** в локальной установке Hermes пакет лежал плоско (`skills/project-docs-consolidation/`); в базе — в категории `documentation`. Ожидаемый путь установки: `~/.hermes/skills/documentation/project-docs-consolidation/`.
+- **Оригинал файла:** локальная установка Hermes `project-docs-consolidation`, v1.1.0; переводы строк нормализованы в LF.
 
 ## Служебное / meta
 
