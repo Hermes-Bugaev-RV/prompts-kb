@@ -2,7 +2,7 @@
 
 _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные дополнения: 2026-11-22._
 
-Всего записей: 28 (из них промптов: 18, скилл-пакетов: 9, служебных конфигов: 1).
+Всего записей: 31 (из них промптов: 18, скилл-пакетов: 12, служебных конфигов: 1).
 
 ## Карьера и обучение
 
@@ -179,6 +179,30 @@ _Импорт с Google Диска: 2026-08-21 17:23 UTC. Ручные допо�
 - **Файл:** [`agents/skills/documentation/project-docs-consolidation/SKILL.md`](agents/skills/documentation/project-docs-consolidation/SKILL.md)
 - **Примечание:** в локальной установке Hermes пакет лежал плоско (`skills/project-docs-consolidation/`); в базе — в категории `documentation`. Ожидаемый путь установки: `~/.hermes/skills/documentation/project-docs-consolidation/`.
 - **Оригинал файла:** локальная установка Hermes `project-docs-consolidation`, v1.1.0; переводы строк нормализованы в LF.
+
+
+### `software-development/plan/` — v2.1.0
+- **Описание:** Пишет markdown-план в `.hermes/plans/` — только план, без выполнения работ.
+- **Состав:** `SKILL.md` (итого 1 файлов)
+- **Файл:** [`agents/skills/software-development/plan/SKILL.md`](agents/skills/software-development/plan/SKILL.md)
+- **Примечание:** выгружено из локальной установки Hermes; проверь описание и требования перед merge. Ожидаемый путь установки: `~/.hermes/skills/software-development/plan/`.
+- **Оригинал файла:** локальная установка Hermes `software-development/plan`, v2.1.0; переводы строк нормализованы в LF.
+
+
+### `software-development/technical-spec-authoring/` — v1.2.0
+- **Описание:** Превращает идею в ТЗ, план работ и технический список; формат и структуру ведёт по разделам.
+- **Состав:** `SKILL.md`, `references/{agent-tool-interface.md,source-diving.md}`, `scripts/{section.py}` (итого 4 файлов)
+- **Файл:** [`agents/skills/software-development/technical-spec-authoring/SKILL.md`](agents/skills/software-development/technical-spec-authoring/SKILL.md)
+- **Примечание:** выгружено из локальной установки Hermes; проверь описание и требования перед merge. Ожидаемый путь установки: `~/.hermes/skills/software-development/technical-spec-authoring/`.
+- **Оригинал файла:** локальная установка Hermes `software-development/technical-spec-authoring`, v1.2.0; переводы строк нормализованы в LF.
+
+
+### `software-development/repo-hygiene/` — v1.0.0
+- **Описание:** Приводит репозиторий в порядок: аудит дрейфа (доки/конфиги/артефакты) и чистка истории.
+- **Состав:** `SKILL.md`, `references/{audit-checks.md}` (итого 2 файлов)
+- **Файл:** [`agents/skills/software-development/repo-hygiene/SKILL.md`](agents/skills/software-development/repo-hygiene/SKILL.md)
+- **Примечание:** выгружено из локальной установки Hermes; проверь описание и требования перед merge. Ожидаемый путь установки: `~/.hermes/skills/software-development/repo-hygiene/`.
+- **Оригинал файла:** локальная установка Hermes `software-development/repo-hygiene`, v1.0.0; переводы строк нормализованы в LF.
 
 ## Служебное / meta
 
