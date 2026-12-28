@@ -1,7 +1,7 @@
 ---
 name: prompts-kb-sync
 description: Sync Hermes skills and SOUL.md with a prompts-kb repo.
-version: 0.2.1
+version: 0.3.0
 author: Roman Bugaev (Hermes-Bugaev-RV), Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -64,11 +64,17 @@ python3 "$HERMES_HOME/skills/autonomous-ai-agents/prompts-kb-sync/scripts/pkb_sy
 | Запушить ветку и открыть PR | `pkb_sync.py export --push` |
 | Проверить ветку и PR | `pkb_sync.py verify --branch <ветка>` |
 
+`status` / `pull` / `export` сравнивают с `origin/<base>` (по умолчанию `main`) и печатают
+`WARNING: branch(es) ahead of origin/<base>` для веток, где есть ещё не влитые коммиты.
+
 ## Procedure
 
 1. **Сверь состояние.** Запусти `status`. Критерий: по каждому объекту виден один из статусов
    `identical` / `eol-only` / `content-diff` / `missing-local` / `missing-repo` / `extra-local`.
    `eol-only` — не расхождение содержимого. Если ошибка про плоскую раскладку — шаг 1a.
+   Если в `origin` есть ветки с коммитами впереди `main`, скрипт печатает
+   `WARNING: branch(es) ahead of origin/main: <ветка> (+N)` — это незамерженный PR: его пакеты
+   в сравнение не попадут, пока он не влит (посмотреть их можно через `--base <ветка>`).
    1a. **Переезд раскладки.** `restructure` (без `--push`) переносит пакеты в
       `agents/skills/<категория>/<имя>/` через `git mv` (история сохраняется), правит ссылки в
       `INDEX.md` и плейсхолдер в `CONTRIBUTING.md`. Категория берётся из локальной установки;
@@ -142,11 +148,24 @@ python3 "$HERMES_HOME/skills/autonomous-ai-agents/prompts-kb-sync/scripts/pkb_sy
   видит MSYS-путь `/tmp` как `C:\tmp`. Поймано на практике.
 - **`--repo` как локальный путь.** Принимается для зеркал и отладки: `status`/`pull`/`export`
   работают против локального клона и его веток (`--base <ветка>`).
+- **Категория — часть ключа пакета.** Если пакет в репо лежит в `verification/<имя>`, а локально в
+  `testing/<имя>`, `status` покажет `missing-local` (не `content-diff`), `diff --item` его не найдёт, а
+  `pull --apply` создаст вторую копию в категории репо. Перед сверкой убедись, что категории
+  совпадают (`find $HERMES_HOME/skills -name SKILL.md`), иначе сверяй пакет вручную по имени.
+- **Открытый PR — не база, но скрипт о нём предупреждает.** Сверка идёт по `origin/<base>`
+  (`main`), поэтому пакеты из ещё не смерженной ветки (`chore_ai/sync-*` и т. п.) в сравнение не
+  попадают — зато `status` / `pull` / `export` печатают
+  `WARNING: branch(es) ahead of origin/main: <ветка> (+N)`, если такие ветки есть. Это сигнал
+  смотреть PR до pull; сравнить с самой веткой — `--base <ветка>`
+  (или `git diff --name-status main...origin/<ветка>`).
 
 ## Verification
 
 - `status` после `pull --apply` показывает `identical` по всем объектам и осознанный список
   `extra-local`.
+- Ветки `origin` с коммитами впереди `main` дают в конце вывода `WARNING: branch(es) ahead of
+  origin/main: … (+N)` (и то же в поле `branches_ahead` у `status --json`); когда все ветки
+  влиты — предупреждения нет.
 - `restructure` на уже переехавшем репо отвечает «nothing to restructure» — повторный прогон
   безопасен.
 - `export` без `--push`: в клоне `…/export` ветка с единственным коммитом, `git show --stat HEAD` —

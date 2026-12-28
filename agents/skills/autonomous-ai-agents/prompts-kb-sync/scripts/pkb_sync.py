@@ -104,6 +104,43 @@ def ensure_clone(workdir: Path, repo: str) -> Path:
     return repo_dir
 
 
+def ahead_branches(repo_dir: Path, base: str) -> list[dict]:
+    """Ветки origin, в которых есть коммиты впереди origin/<base> — незамерженные PR.
+
+    status/pull сравнивают только с origin/<base>, поэтому такие ветки иначе
+    остаются невидимыми: пока PR не влит, в базе для локальной установки их нет.
+    """
+    base_ref = "origin/%s" % base
+    refs = run_git(
+        ["for-each-ref", "--format=%(refname)", "refs/remotes/origin"], repo_dir, check=False
+    )
+    out: list[dict] = []
+    for ref in (refs.stdout or "").split():
+        if ref == "refs/remotes/origin/HEAD" or ref == "refs/remotes/" + base_ref:
+            continue
+        cnt = run_git(["rev-list", "--count", "%s..%s" % (base_ref, ref)], repo_dir, check=False)
+        if cnt.returncode != 0:
+            continue
+        try:
+            ahead = int((cnt.stdout or "0").strip() or 0)
+        except ValueError:
+            continue
+        if ahead:
+            out.append({"branch": ref[len("refs/remotes/origin/"):], "ahead": ahead})
+    return sorted(out, key=lambda item: (-item["ahead"], item["branch"]))
+
+
+def print_ahead_warning(ahead: list[dict], base: str) -> None:
+    if not ahead:
+        return
+    listed = ", ".join("%s (+%d)" % (a["branch"], a["ahead"]) for a in ahead)
+    print("WARNING: branch(es) ahead of origin/%s: %s" % (base, listed))
+    print(
+        "         status and pull compare against origin/%s only; merge those branches first"
+        " or pass --base <branch>" % base
+    )
+
+
 def make_snapshot(repo_dir: Path, workdir: Path, ref: str) -> tuple[Path, str]:
     """Распаковка архива ref в отдельный каталог.
 
@@ -313,6 +350,7 @@ def print_status(report: dict, as_json: bool) -> None:
                 print("    %-14s %s" % (f["status"], f["path"]))
     print("")
     print("summary: " + ", ".join("%s=%d" % kv for kv in report["summary"].items()))
+    print_ahead_warning(report.get("branches_ahead", []), report["base"])
 
 
 def build_report(args, home: Path, workdir: Path) -> tuple[dict, Path, list[dict]]:
@@ -352,6 +390,7 @@ def build_report(args, home: Path, workdir: Path) -> tuple[dict, Path, list[dict
         "home": str(home),
         "objects": out_objects,
         "summary": summary,
+        "branches_ahead": ahead_branches(repo_dir, args.base),
     }
     return report, snap, objects
 
@@ -370,7 +409,8 @@ def cmd_status(args) -> int:
 def cmd_diff(args) -> int:
     home = Path(args.home).expanduser() if args.home else hermes_home()
     workdir = Path(args.workdir).expanduser() if args.workdir else default_workdir(home)
-    _, _, objects = build_report(args, home, workdir)
+    report, _, objects = build_report(args, home, workdir)
+    print_ahead_warning(report.get("branches_ahead", []), report["base"])
 
     if args.item == "soul":
         selected = [o for o in objects if o["kind"] == "soul"]
@@ -439,7 +479,8 @@ def backup_object(obj: dict, backup_root: Path, home: Path) -> None:
 def cmd_pull(args) -> int:
     home = Path(args.home).expanduser() if args.home else hermes_home()
     workdir = Path(args.workdir).expanduser() if args.workdir else default_workdir(home)
-    _, _, objects = build_report(args, home, workdir)
+    report, _, objects = build_report(args, home, workdir)
+    print_ahead_warning(report.get("branches_ahead", []), report["base"])
 
     plan: list[tuple[str, dict, str]] = []
     for obj in objects:
@@ -868,6 +909,7 @@ def cmd_export(args) -> int:
     home = Path(args.home).expanduser() if args.home else hermes_home()
     workdir = Path(args.workdir).expanduser() if args.workdir else default_workdir(home)
     repo_dir = ensure_clone(workdir, args.repo)
+    print_ahead_warning(ahead_branches(repo_dir, args.base), args.base)
 
     branch = args.branch or ("chore_ai/sync-%s" % datetime.now().strftime("%Y%m%d"))
     if remote_branch_exists(repo_dir, branch):
